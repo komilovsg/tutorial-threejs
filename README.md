@@ -1,73 +1,161 @@
-# React + TypeScript + Vite
+# 🌌 Solar System - Three.js Tutorial Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Это мой первый проект с использованием **Three.js** - интерактивная 3D модель Солнечной системы, созданная в рамках изучения библиотеки Three.js.
 
-Currently, two official plugins are available:
+## 📖 О проекте
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Данный проект представляет собой обучающий пример работы с Three.js, демонстрирующий основные концепции 3D-графики в веб-браузере. Проект включает в себя реалистичную модель Солнечной системы с планетами, кометами, звездным небом и интерактивным управлением камерой.
 
-## React Compiler
+## ✨ Особенности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🪐 Солнечная система
+- **8 планет** на своих орбитах: Меркурий, Венера, Земля, Марс, Юпитер, Сатурн, Уран, Нептун
+- **Солнце** в центре с собственным свечением
+- **Реальное время** - планеты позиционируются согласно текущей дате
+- **Визуальные орбиты** для каждой планеты
 
-## Expanding the ESLint configuration
+### ☄️ Кометы
+- **3 кометы** пролетают мимо солнечной системы с разных сторон
+- Плавное появление и исчезновение через opacity
+- Периодическое появление каждые 40 секунд
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### ⭐ Звездное небо
+- **5000 звезд** на фоне
+- **2000 далеких звезд** (другие солнечные системы)
+- Медленное вращение звездного неба
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🎮 Интерактивность
+- **OrbitControls** - управление камерой мышью:
+  - Левая кнопка мыши + перетаскивание = вращение камеры
+  - Колесико мыши = приближение/отдаление
+  - Правая кнопка мыши = панорамирование
+- **Эффект свечения** при наведении на планеты
+- **Реальное время** с таймером (дата и время)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Технологии
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **React 19** - UI библиотека
+- **TypeScript** - типизированный JavaScript
+- **Three.js** - 3D графика
+- **Vite** - сборщик и dev-сервер
+- **OrbitControls** - управление камерой
+
+## 🚀 Установка и запуск
+
+### Требования
+- Node.js (версия 18 или выше)
+- Yarn (менеджер пакетов)
+
+### Установка зависимостей
+
+```bash
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Запуск в режиме разработки
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn dev
 ```
+
+Приложение откроется по адресу `http://localhost:5173`
+
+### Сборка для продакшена
+
+```bash
+yarn build
+```
+
+### Предпросмотр продакшен сборки
+
+```bash
+yarn preview
+```
+
+## 📚 Что изучалось в этом проекте
+
+### Основные концепции Three.js:
+1. **Scene (Сцена)** - контейнер для всех 3D объектов
+2. **Camera (Камера)** - точка обзора сцены (PerspectiveCamera)
+3. **Renderer (Рендерер)** - отрисовка сцены на canvas
+4. **Geometry (Геометрия)** - форма объектов (SphereGeometry, RingGeometry)
+5. **Material (Материал)** - внешний вид объектов (MeshStandardMaterial, MeshBasicMaterial)
+6. **Mesh** - объект = геометрия + материал
+7. **Light (Освещение)** - AmbientLight, PointLight, DirectionalLight
+8. **Group** - группировка объектов для совместного вращения
+
+### Продвинутые техники:
+- **Анимационный цикл** с `requestAnimationFrame`
+- **Clock** для отсчета времени
+- **Raycasting** для определения пересечений с объектами
+- **OrbitControls** для интерактивного управления камерой
+- **Управление opacity** для плавных переходов
+- **BufferGeometry** для создания линий и точек
+- **Правильная очистка ресурсов** при размонтировании компонента
+
+## 📁 Структура проекта
+
+```
+threejs/
+├── src/
+│   ├── components/
+│   │   ├── ThreeScene.tsx    # Основной компонент с 3D сценой
+│   │   └── ThreeScene.css    # Стили для компонента
+│   ├── App.tsx               # Главный компонент приложения
+│   ├── main.tsx              # Точка входа
+│   └── index.css             # Глобальные стили
+├── public/                   # Статические файлы
+├── package.json              # Зависимости проекта
+└── vite.config.ts            # Конфигурация Vite
+```
+
+## 🎯 Основные компоненты кода
+
+### Создание сцены
+```typescript
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0x000000) // Космический черный фон
+```
+
+### Создание камеры
+```typescript
+const camera = new THREE.PerspectiveCamera(
+  60,                                    // FOV
+  window.innerWidth / window.innerHeight, // Aspect Ratio
+  0.1,                                   // Near
+  2000                                    // Far
+)
+```
+
+### Анимационный цикл
+```typescript
+const animate = () => {
+  requestAnimationFrame(animate)
+  // Обновление объектов
+  renderer.render(scene, camera)
+}
+```
+
+## 🌟 Особенности реализации
+
+- **Реальное позиционирование планет** - учитываются реальные периоды обращения планет
+- **Плавные анимации** - все движения синхронизированы через `Clock`
+- **Оптимизация производительности** - правильная очистка ресурсов, использование `dispose()`
+- **Адаптивность** - обработка изменения размера окна
+- **Типизация** - полная поддержка TypeScript
+
+## 📝 Примечания
+
+Это учебный проект, созданный для изучения основ Three.js. Код содержит подробные комментарии на русском языке, объясняющие каждую концепцию.
+
+## 📄 Лицензия
+
+Этот проект создан в образовательных целях.
+
+## 👨‍💻 Автор
+
+Первый проект с Three.js - изучение основ 3D графики в веб-браузере.
+
+---
+
+**Приятного изучения Three.js! 🚀**
